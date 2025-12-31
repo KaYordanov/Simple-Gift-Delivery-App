@@ -46,32 +46,32 @@ public class ElfService {
         return dtos;
     }
 
+    @Transactional(readOnly = true)
     public ElfResponseDTO getById(Long id) {
-        ElfResponseDTO dto = mapper.toDto(elfRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + id + "does not exist")));
+        ElfResponseDTO dto = mapper.toDto(elfRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + id + " does not exist")));
 
         return dto;
     }
 
     public void delete(Long id) {
-        Elf elf = elfRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + id + "does not exist"));
+        Elf elf = elfRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + id + " does not exist"));
 
         elfRepo.delete(elf);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public ElfResponseDTO assign(Long elfId, Long giftId) {
-        Elf elf = elfRepo.findById(elfId).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + elfId + "does not exist"));
-        Gift gift = giftRepo.findById(giftId).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + giftId + "does not exist"));
+        Elf elf = elfRepo.findById(elfId).orElseThrow(() -> new ResourceNotFoundException("Elf with id: " + elfId + " does not exist"));
+        Gift gift = giftRepo.findById(giftId).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + giftId + " does not exist"));
 
         if(gift.getGiftStatus() == GiftStatus.DELIVERED){
             throw new StatusConflictException("Gift is delivered");
         }
 
-        gift.setElf(elf);
         elf.getAssignedGifts().add(gift);
+        gift.setElf(elf);
 
         giftRepo.save(gift);
-        elfRepo.save(elf);
 
         return mapper.toDto(elf);
     }

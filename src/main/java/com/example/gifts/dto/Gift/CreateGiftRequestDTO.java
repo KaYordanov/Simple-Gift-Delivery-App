@@ -2,11 +2,6 @@ package com.example.gifts.dto.Gift;
 
 import jakarta.validation.constraints.*;
 import com.example.gifts.enums.Category;
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
 public class CreateGiftRequestDTO {
     @Size(min = 2, max = 50, message = "Gift name between 2 and 50")
     private String name;
@@ -20,4 +15,36 @@ public class CreateGiftRequestDTO {
     private Integer targetAge;
 
     private Boolean isWrapped;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public Integer getTargetAge() {
+        return targetAge;
+    }
+
+    public void setTargetAge(Integer targetAge) {
+        this.targetAge = targetAge;
+    }
+
+    public Boolean getIsWrapped() {
+        return isWrapped;
+    }
+
+    public void setIsWrapped(Boolean wrapped) {
+        isWrapped = wrapped;
+    }
 }

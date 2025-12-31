@@ -10,6 +10,22 @@ import java.util.List;
 
 @Component
 public class DeliveryMapper {
+
+    public DeliveryResponseDTO toDto(Delivery entity) {
+        DeliveryResponseDTO dto = new DeliveryResponseDTO();
+
+        dto.setId(entity.getId());
+        dto.setAddress(entity.getAddress());
+        dto.setDeliveryStatus(entity.getDeliveryStatus());
+        dto.setRecipientName(entity.getRecipientName());
+        dto.setEstimatedArrival(entity.getEstimatedArrival());
+        dto.setGiftIds(entity.getGifts()
+                .stream()
+                .map(Gift::getId)
+                .toList());
+
+        return dto;
+    }
     public Delivery toEntity(CreateDeliveryRequestDTO requestDTO, List<Gift> gifts) {
         Delivery deliveryEntity = new Delivery();
 
@@ -21,21 +37,4 @@ public class DeliveryMapper {
         return deliveryEntity;
     }
 
-    public DeliveryResponseDTO toDto(Delivery entity) {
-        DeliveryResponseDTO dto = new DeliveryResponseDTO();
-
-        List<Long> giftIds = entity.getGifts()
-                .stream()
-                .map(Gift::getId)
-                .toList();
-
-        dto.setId(entity.getId());
-        dto.setAddress(entity.getAddress());
-        dto.setDeliveryStatus(entity.getDeliveryStatus());
-        dto.setRecipientName(entity.getRecipientName());
-        dto.setEstimatedArrival(entity.getEstimatedArrival());
-        dto.setGiftIds(giftIds);
-
-        return dto;
-    }
 }

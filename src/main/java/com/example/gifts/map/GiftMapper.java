@@ -17,8 +17,8 @@ public class GiftMapper {
         responseDTO.setIsWrapped(gift.getIsWrapped());
         responseDTO.setGiftStatus(gift.getGiftStatus());
         responseDTO.setCreatedAt(gift.getCreatedAt());
-        responseDTO.setElfId(gift.getDelivery().getId());
-        responseDTO.setDeliveryId(gift.getDelivery().getId());
+        responseDTO.setElfId(gift.getElf() == null ? null : gift.getElf().getId());
+        responseDTO.setDeliveryId(gift.getDelivery() == null ? null : gift.getDelivery().getId());
 
         return responseDTO;
     }

@@ -32,6 +32,7 @@ public class DeliveryService {
         this.mapper = mapper;
     }
 
+    @Transactional
     public DeliveryResponseDTO create(CreateDeliveryRequestDTO requestDTO) {
         List<Gift> gifts = new ArrayList<>();
 
@@ -42,7 +43,7 @@ public class DeliveryService {
                 gift.setGiftStatus(GiftStatus.LOADED);
                 gifts.add(gift);
             } else {
-                throw new StatusConflictException("Gift has an invalid status");
+                throw new StatusConflictException("Gift with id: " + id + " has an invalid status");
             }
         }
 
@@ -75,6 +76,7 @@ public class DeliveryService {
         return responseDTOS;
     }
 
+    @Transactional
     public DeliveryResponseDTO updateStatus(Long id, UpdateDeliveryStatusRequest updateRequest) {
         Delivery delivery = deliveryRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + id + "does not exist"));
 
@@ -109,6 +111,4 @@ public class DeliveryService {
                 return false;
         }
     }
-
-
 }

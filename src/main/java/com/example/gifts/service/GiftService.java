@@ -10,10 +10,14 @@ import com.example.gifts.exception.ResourceNotFoundException;
 import com.example.gifts.map.GiftMapper;
 import com.example.gifts.repository.GiftRepo;
 import com.example.gifts.specification.GiftSpecifications;
+import com.example.gifts.exception.BadRequestException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class GiftService {
@@ -69,7 +73,7 @@ public class GiftService {
     }
 
     public GiftResponseDTO wrapGift(Long id) {
-        Gift gift = giftRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + id + "is missing"));
+        Gift gift = giftRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + id + " is missing"));
 
         if(!gift.getIsWrapped()){
             gift.setIsWrapped(true);
@@ -81,8 +85,22 @@ public class GiftService {
     }
 
     public void deleteById(Long id) {
-        Gift gift = giftRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + id + "is missing"));
+        Gift gift = giftRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Gift with id: " + id + " is missing"));
 
         giftRepo.delete(gift);
+    }
+
+    @Transactional(readOnly = true)
+    public List<GiftResponseDTO> searchBy(String query) {
+        if(query == null || query.isBlank()){
+            throw new BadRequestException("Query must not be empty");
+        }
+
+        List<GiftResponseDTO> responseDTOS = giftRepo.findByNameContainingIgnoreCase(query)
+                .stream()
+                .map(mapper::toDto)
+                .toList();
+
+        return responseDTOS;
     }
 }

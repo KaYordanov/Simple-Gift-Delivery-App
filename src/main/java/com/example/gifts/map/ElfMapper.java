@@ -13,15 +13,13 @@ public class ElfMapper {
     public ElfResponseDTO toDto(Elf elf){
         ElfResponseDTO dto = new ElfResponseDTO();
 
-        List<Long> giftIds = elf.getAssignedGifts()
-                .stream()
-                .map(Gift::getId)
-                .toList();
-
         dto.setId(elf.getId());
         dto.setName(elf.getName());
-        dto.setSkillLevel(elf.getSkillLever());
-        dto.setAssignedGiftIds(giftIds);
+        dto.setSkillLevel(elf.getSkillLevel());
+        dto.setAssignedGiftIds(elf.getAssignedGifts()
+                                  .stream()
+                                  .map(Gift::getId)
+                                  .toList());
 
         return dto;
     }
@@ -30,7 +28,7 @@ public class ElfMapper {
         Elf elf = new Elf();
 
         elf.setName(dto.getName());
-        elf.setSkillLever(dto.getSkillLevel());
+        elf.setSkillLevel(dto.getSkillLevel());
 
         return elf;
     }

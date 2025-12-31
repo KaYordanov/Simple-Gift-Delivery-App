@@ -2,12 +2,7 @@ package com.example.gifts.dto.Elf;
 
 import com.example.gifts.enums.SkillLevel;
 import jakarta.validation.constraints.*;
-import lombok.Getter;
-import lombok.Setter;
-import java.util.List;
 
-@Getter
-@Setter
 public class CreateElfRequestDTO {
 
     @NotBlank
@@ -17,4 +12,19 @@ public class CreateElfRequestDTO {
     @NotNull
     private SkillLevel skillLevel;
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public SkillLevel getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(SkillLevel skillLevel) {
+        this.skillLevel = skillLevel;
+    }
 }

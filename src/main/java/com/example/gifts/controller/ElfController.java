@@ -12,6 +12,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
+@RequestMapping("/api/elves")
 public class ElfController {
     private final ElfService elfService;
 

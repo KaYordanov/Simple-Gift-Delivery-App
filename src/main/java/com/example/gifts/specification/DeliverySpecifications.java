@@ -8,17 +8,19 @@ import org.springframework.data.jpa.domain.Specification;
 
 public class DeliverySpecifications {
     public static Specification<Delivery> containsStatus(DeliveryStatus deliveryStatus) {
-        if(deliveryStatus == null){
-            return null;
+        if(deliveryStatus != null){
+            return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("deliveryStatus"), deliveryStatus);
+        } else {
+            return (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
         }
-        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("deliveryStatus"), deliveryStatus);
     }
 
     public static Specification<Delivery> containsName(String name) {
         if(name == null || name.isBlank()){
-            return null;
+            return (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
+        } else {
+            return (root, query, criteriaBuilder) -> criteriaBuilder
+                    .like(criteriaBuilder.lower(root.get("recipientName")), "%" + name.toLowerCase() + "%");
         }
-        return (root, query, criteriaBuilder) -> criteriaBuilder
-                .like(criteriaBuilder.lower(root.get("recipientName")), "%" + name.toLowerCase() + "%");
     }
 }

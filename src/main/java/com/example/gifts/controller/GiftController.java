@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.gifts.enums.Category;
 import com.example.gifts.enums.GiftStatus;
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/gifts")
@@ -62,7 +63,7 @@ public class GiftController {
         return ResponseEntity.ok(responseDTO);
     }
 
-    @PostMapping("/{id}/wrap")
+    @PatchMapping("/{id}/wrap")
     public ResponseEntity<GiftResponseDTO> updateGift(@PathVariable Long id){
 
         GiftResponseDTO responseDTO = giftService.wrapGift(id);
@@ -75,5 +76,12 @@ public class GiftController {
         giftService.deleteById(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<GiftResponseDTO>> search(@RequestParam String query){
+        List<GiftResponseDTO> returnList = giftService.searchBy(query);
+
+        return ResponseEntity.ok(returnList);
     }
 }

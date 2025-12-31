@@ -6,11 +6,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
 public class UpdateGiftRequestDTO {
     @Size(min = 2, max = 50, message = "Gift name between 2 and 50")
     private String name;
@@ -28,4 +24,44 @@ public class UpdateGiftRequestDTO {
 
     @NotNull
     private GiftStatus giftStatus;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public Integer getTargetAge() {
+        return targetAge;
+    }
+
+    public void setTargetAge(Integer targetAge) {
+        this.targetAge = targetAge;
+    }
+
+    public Boolean getIsWrapped() {
+        return isWrapped;
+    }
+
+    public void setIsWrapped(Boolean wrapped) {
+        isWrapped = wrapped;
+    }
+
+    public GiftStatus getGiftStatus() {
+        return giftStatus;
+    }
+
+    public void setGiftStatus(GiftStatus giftStatus) {
+        this.giftStatus = giftStatus;
+    }
 }

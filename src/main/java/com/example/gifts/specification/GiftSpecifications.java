@@ -8,25 +8,29 @@ import org.springframework.data.jpa.domain.Specification;
 public class GiftSpecifications {
 
     public static Specification<Gift> containsStatus(GiftStatus giftStatus) {
-        if(giftStatus == null){
-            return null;
+        if(giftStatus != null){
+            return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("giftStatus"), giftStatus);
+
+        } else {
+            return (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
         }
-        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("giftStatus"), giftStatus);
     }
 
-
     public static Specification<Gift> containsCategory(Category category) {
-        if(category == null){
-            return null;
+        if(category != null){
+            return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("category"), category);
+
+        } else {
+            return (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
         }
-        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("category"), category);
     }
 
     public static Specification<Gift> isWrapped(Boolean isWrapped) {
-        if(isWrapped == null){
-            return null;
-        }
+        if(isWrapped != null){
+            return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("isWrapped"), isWrapped);
 
-        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("isWrapped"), isWrapped);
+        } else {
+            return (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
+        }
     }
 }
